@@ -43,7 +43,7 @@
       <h2 id="filters-title">Що приготуємо сьогодні?</h2>
       <label class="sr" for="search">Пошук за назвою або інгредієнтами</label>
       <input id="search" type="search" placeholder="Пошук за назвою або інгредієнтами...">
-      <div class="chips" aria-label="Категорії рецептів">
+      <div class="chips" role="group" aria-label="Категорії рецептів">
         <button type="button" data-category="all" aria-pressed="true">Усі рецепти</button>
         <button type="button" data-category="breakfast" aria-pressed="false">Сніданки</button>
         <button type="button" data-category="lunch" aria-pressed="false">Обіди</button>
@@ -65,7 +65,7 @@
   </main>
   <footer class="footer"><div class="wrap footer-grid"><div><a class="brand" href="#top">Смачно вдома</a><p>Готуйте просто, смачно та з любов’ю.</p></div><nav aria-label="Нижня навігація"><a href="#recipes">Рецепти</a><a href="#categories">Категорії</a><a href="#about">Про нас</a></nav><small>© 2026</small></div></footer>
   <dialog id="recipe-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" class="close" aria-label="Закрити рецепт">×</button></form></div>
+    <div class="dialog-head"><h2 id="dialog-title">Рецепт</h2><form method="dialog"><button type="submit" class="close" aria-label="Закрити рецепт">×</button></form></div>
     <img id="dialog-image" src="img/pasta.webp" alt="" width="640" height="280">
     <p id="dialog-meta"></p><h3>Інгредієнти</h3><ul id="ingredients"></ul>
     <h3>Приготування</h3><ol id="steps"></ol>
