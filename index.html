@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Прості домашні рецепти українською мовою">
+  <title>Смачно вдома | Кулінарні рецепти</title>
+  <link rel="icon" href="img/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/recipes.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top">Смачно вдома</a>
+      <nav aria-label="Основна навігація">
+        <a href="#top">Головна</a><a href="#recipes">Рецепти</a>
+        <a href="#categories">Категорії</a><a href="#about">Про нас</a>
+      </nav>
+      <a class="button" href="#search">Знайти рецепт</a>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Готуємо із задоволенням</p>
+          <h1 id="hero-title">Смачні рецепти<br>на кожен день</h1>
+          <p class="intro">Прості страви з доступних продуктів. Знаходьте нові ідеї для сніданку, обіду та вечері.</p>
+          <a class="button" href="#recipes">Переглянути рецепти</a>
+        </div>
+        <div class="feature">
+          <p class="eyebrow">Рецепт дня</p>
+          <h2>Паста з томатами<br>та базиліком</h2>
+          <p>25 хв · Легко · 2 порції</p>
+          <button class="button light" type="button" id="featured">Дивитися рецепт</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap filters" id="categories" aria-labelledby="filters-title">
+      <h2 id="filters-title">Що приготуємо сьогодні?</h2>
+      <label class="sr" for="search">Пошук за назвою або інгредієнтами</label>
+      <input id="search" type="search" placeholder="Пошук за назвою або інгредієнтами...">
+      <div class="chips" aria-label="Категорії рецептів">
+        <button type="button" data-category="all" aria-pressed="true">Усі рецепти</button>
+        <button type="button" data-category="breakfast" aria-pressed="false">Сніданки</button>
+        <button type="button" data-category="lunch" aria-pressed="false">Обіди</button>
+        <button type="button" data-category="dinner" aria-pressed="false">Вечері</button>
+        <button type="button" data-category="dessert" aria-pressed="false">Десерти</button>
+        <button type="button" data-category="saved" aria-pressed="false">Збережені</button>
+      </div>
+    </section>
+    <section class="wrap recipes" id="recipes" aria-labelledby="recipes-title">
+      <div class="section-head"><h2 id="recipes-title">Популярні рецепти</h2><p id="count" aria-live="polite"></p></div>
+      <div id="recipe-grid" class="recipe-grid"></div>
+      <p id="empty" hidden>Рецептів не знайдено. Змініть запит або категорію.</p>
+      <noscript>Для пошуку та перегляду рецептів увімкніть JavaScript.</noscript>
+    </section>
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow">Нові ідеї</p><h2 id="about-title">Що ще можна приготувати?</h2><p>«Смачно вдома» допомагає обирати прості страви. Отримайте випадкову ідею з міжнародної бази TheMealDB.</p></div>
+      <div class="api-box"><button type="button" class="button" id="random">Випадковий рецепт</button><p id="api-status" role="status">Натисніть кнопку для отримання ідеї.</p><div id="api-result" hidden></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-grid"><div><a class="brand" href="#top">Смачно вдома</a><p>Готуйте просто, смачно та з любов’ю.</p></div><nav aria-label="Нижня навігація"><a href="#recipes">Рецепти</a><a href="#categories">Категорії</a><a href="#about">Про нас</a></nav><small>© 2026</small></div></footer>
+  <dialog id="recipe-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" class="close" aria-label="Закрити рецепт">×</button></form></div>
+    <img id="dialog-image" src="img/pasta.webp" alt="" width="640" height="280">
+    <p id="dialog-meta"></p><h3>Інгредієнти</h3><ul id="ingredients"></ul>
+    <h3>Приготування</h3><ol id="steps"></ol>
+    <button class="button" id="save" type="button"></button>
+  </dialog>
+</body>
+</html>
